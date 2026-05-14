@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>CAT CORE</title>
+
+<style>
+html,body{
+    margin:0;
+    padding:0;
+    background:black;
+    color:#00ff66;
+    font-family:Consolas, monospace;
+    overflow:hidden;
+}
+
+#terminal{
+    padding:15px;
+    white-space:pre;
+    font-size:14px;
+    line-height:14px;
+    height:100vh;
+    overflow:hidden;
+}
+
+.glow{
+    text-shadow:0 0 8px #00ff66;
+}
+</style>
+</head>
+<body>
+
+<div id="terminal" class="glow"></div>
+
+<script>
+const terminal = document.getElementById("terminal");
+
+// 😺 klatki animacji
+const frames = [
+
+`
+⠀⠀⠀⠀⠀⠀⠀／＞　 フ
+⠀⠀⠀⠀⠀⠀⠀| 　_　_| 
+⠀⠀⠀⠀⠀⠀／\` ミ＿xノ
+⠀⠀⠀⠀⠀ /　　　 　 |
+⠀⠀⠀⠀／　 ヽ　　 ﾉ
+⠀⠀⠀│　　|　|　|
+／￣|　　 |　|　|
+| (￣ヽ＿_ヽ_)__)
+＼二つ
+`,
+
+`
+⠀⠀⠀⠀⠀⠀⠀／＞　 フ
+⠀⠀⠀⠀⠀⠀⠀| 　^　_^|
+⠀⠀⠀⠀⠀⠀／\` ミ＿xノ
+⠀⠀⠀⠀⠀ /　　　 　 |
+⠀⠀⠀⠀／　 ヽ　　 ﾉ
+⠀⠀⠀│　　|　|　|
+／￣|　　 |　|　|
+| (￣ヽ＿_ヽ_)__)
+＼二つ
+`,
+
+`
+⠀⠀⠀⠀⠀⠀⠀／＞　 フ
+⠀⠀⠀⠀⠀⠀⠀| 　o　_o|
+⠀⠀⠀⠀⠀⠀／\` ミ＿xノ
+⠀⠀⠀⠀⠀ /　　　 　 |
+⠀⠀⠀⠀／　 ヽ　　 ﾉ
+⠀⠀⠀│　　|　|　|
+／￣|　　 |　|　|
+| (￣ヽ＿_ヽ_)__)
+＼二つ
+`
+];
+
+// 💻 fake terminal log
+const logs = [
+"C:\\System> boot sequence initialized",
+"C:\\System> checking runtime",
+"C:\\System> loading CAT_CORE.dll",
+"C:\\System> synchronizing threads",
+"C:\\System> rendering animation",
+"C:\\System> allocating buffers",
+"C:\\System> GPU acceleration enabled",
+"C:\\System> terminal ready"
+];
+
+let frame = 0;
+
+// ✨ render
+function render(){
+
+    let output = "";
+
+    // terminal logi
+    for(let i=0;i<logs.length;i++){
+        output += logs[i] + "\n";
+    }
+
+    output += "\n";
+    output += "====================================\n";
+    output += "      CAT CORE VISUAL MODULE\n";
+    output += "====================================\n\n";
+
+    output += frames[frame];
+
+    output += "\n\n";
+    output += "STATUS : ACTIVE\n";
+    output += "FPS    : 60\n";
+    output += "MODE   : TERMINAL VISUALIZER\n";
+
+    terminal.textContent = output;
+
+    frame++;
+    if(frame >= frames.length){
+        frame = 0;
+    }
+}
+
+// 🔥 animacja
+setInterval(render, 180);
+</script>
+
+</body>
+</html>
